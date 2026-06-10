@@ -1,0 +1,210 @@
+
+
+<style>
+  .sim-wrap{max-width:1000px;margin:auto;padding:2rem 0;font-family:Inter,Arial,sans-serif}
+  .sim-title{font-size:32px;font-weight:800;margin:0;color:#0f172a}
+  .sim-sub{font-size:14px;color:#64748b;margin:.5rem 0 0}
+  .hero{background:linear-gradient(135deg,#0f766e,#14b8a6);padding:1.5rem;border-radius:24px;color:#fff;margin-bottom:1.25rem;box-shadow:0 20px 40px rgba(0,0,0,.15)}
+  .hero-badge{display:inline-block;background:rgba(255,255,255,.15);padding:6px 12px;border-radius:999px;font-size:12px;margin-bottom:10px}
+  .section-label{font-size:12px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.08em}
+  .card{background:#fff;border:1px solid #e5e7eb;border-radius:22px;padding:1.25rem;margin-bottom:1rem;box-shadow:0 10px 30px rgba(0,0,0,.06)}
+  .field-row,.result-grid{display:grid;gap:12px}
+  .field-row,.result-grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  .field{display:flex;flex-direction:column;gap:6px}
+  .field label{font-size:12px;color:#64748b;font-weight:600}
+  .field input[type=number]{padding:12px;border:2px solid #e5e7eb;border-radius:14px;font-size:15px}
+  .field input[type=number]:focus{outline:none;border-color:#14b8a6;box-shadow:0 0 0 4px rgba(20,184,166,.15)}
+  .summary-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f1f5f9}
+  .summary-row:last-child{font-weight:700}
+  .entity-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+  .entity-btn,.plazo-btn{transition:.25s all}
+  .entity-btn{background:#f8fafc;border:2px solid #e2e8f0;border-radius:16px;padding:14px;cursor:pointer}
+  .entity-btn:hover,.plazo-btn:hover{transform:translateY(-2px)}
+  .entity-btn.active{background:#ecfeff;border-color:#14b8a6}
+  .entity-btn .name{font-weight:700}
+  .entity-btn .rate{font-size:12px;color:#64748b}
+  .plazo-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+  .plazo-btn{padding:10px;border-radius:12px;background:#f8fafc;border:2px solid #e2e8f0;font-weight:700}
+  .plazo-btn.active{background:#14b8a6;color:#fff;border-color:#14b8a6}
+  .plazo-btn.disabled{opacity:.35}
+  .metric{background:linear-gradient(180deg,#fff,#f8fafc);border:1px solid #e2e8f0;border-radius:18px;padding:1.2rem}
+  .mlabel{font-size:12px;color:#64748b}
+  .mval{font-size:28px;font-weight:800}
+  .highlight{color:#0f766e}
+  .msub{font-size:12px;color:#64748b}
+  .total-row{display:flex;justify-content:space-between;padding:14px;border-radius:16px;background:#f8fafc;margin-top:10px}
+  .warning{background:#fff7ed;border:1px solid #fdba74;color:#9a3412;padding:12px;border-radius:14px;margin-top:1rem}
+</style>
+
+
+<div class="sim-wrap"><div class="hero"><div class="hero-badge">🏍️ Simulador de financiamiento</div><h1 class="sim-title">Calcula tu cuota en segundos</h1><p class="sim-sub" style="color:#dff;">Compara plazos y entidades financieras para cualquier moto.</p></div>
+  <h2 class="sr-only">Simulador de financiamiento AKT CR4 150 CBS</h2>
+  <p class="sim-title">Simulador de financiamiento — AKT CR4 150 CBS</p>
+  <p class="sim-sub">Cotización Miguel Angel Reales Carrascal · AKT Motos</p>
+
+  <div class="card">
+    <p class="section-label">Valores del vehículo</p>
+    <div class="field-row">
+      <div class="field">
+        <label>Valor de la moto + matrícula ($)</label>
+        <input type="number" id="valorMoto" value="8400000" step="10000" min="0">
+      </div>
+      <div class="field">
+        <label>Descuento / bono ($)</label>
+        <input type="number" id="descuento" value="400000" step="10000" min="0">
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label>Cuota inicial ($)</label>
+        <input type="number" id="cuotaInicial" value="0" step="100000" min="0">
+      </div>
+      <div class="field" style="justify-content:flex-end; padding-bottom:2px;">
+        <label style="visibility:hidden;">—</label>
+        <div style="font-size:12px; color:var(--color-text-secondary); padding: 9px 10px; border: 0.5px dashed var(--color-border-secondary); border-radius: var(--border-radius-md);">
+          Monto a financiar: <strong id="montoLabel" style="color:var(--color-text-primary);">$8.000.000</strong>
+        </div>
+      </div>
+    </div>
+
+    <div style="border-top: 0.5px solid var(--color-border-tertiary); padding-top: 10px; margin-top: 4px;">
+      <div class="summary-row"><span>Valor moto + matrícula</span><span id="s-moto">$8.400.000</span></div>
+      <div class="summary-row descuento"><span>Descuento</span><span id="s-desc">−$400.000</span></div>
+      <div class="summary-row"><span>Cuota inicial</span><span id="s-ci">$0</span></div>
+      <div class="summary-row"><span>Monto a financiar</span><span id="s-financiar" style="color:#0F6E56;">$8.000.000</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="section-label">Entidad financiera</p>
+    <div class="entity-grid">
+      <div class="entity-btn active" onclick="selectEntity('BRILLA')" id="btn-BRILLA">
+        <div class="name">Brilla</div>
+        <div class="rate">Hasta 60 meses</div>
+      </div>
+      <div class="entity-btn" onclick="selectEntity('BOGOTA')" id="btn-BOGOTA">
+        <div class="name">Banco de Bogotá</div>
+        <div class="rate">Hasta 72 meses</div>
+      </div>
+      <div class="entity-btn" onclick="selectEntity('PROGRESER')" id="btn-PROGRESER">
+        <div class="name">Progreser</div>
+        <div class="rate">Hasta 72 meses</div>
+      </div>
+    </div>
+
+    <p class="section-label">Plazo</p>
+    <div class="plazo-grid" id="plazoGrid"></div>
+  </div>
+
+  <div class="card">
+    <p class="section-label" style="margin-bottom:12px;">Resultado</p>
+    <div class="result-grid">
+      <div class="metric">
+        <p class="mlabel">Cuota mensual estimada</p>
+        <p class="mval highlight" id="cuotaMensual">—</p>
+        <p class="msub">por <span id="plazoMeses">—</span> meses</p>
+      </div>
+      <div class="metric">
+        <p class="mlabel">Monto financiado</p>
+        <p class="mval" id="montoFinanciadoRes">$8.000.000</p>
+        <p class="msub">después de descuentos</p>
+      </div>
+    </div>
+    <div class="total-row">
+      <span style="font-size:13px; color:var(--color-text-secondary);">Total que pagarías al finalizar</span>
+      <span style="font-size:18px; font-weight:500; color:var(--color-text-primary);" id="totalPagado">—</span>
+    </div>
+    <div class="total-row">
+      <span style="font-size:13px; color:var(--color-text-secondary);">Total en intereses y costos</span>
+      <span style="font-size:16px; font-weight:500; color:#993C1D;" id="totalIntereses">—</span>
+    </div>
+  </div>
+
+  <div class="warning">⚠ Las cuotas se calculan proporcionalmente a partir de las tarifas base de la cotización ($8.000.000). Son valores de referencia — sujeto a estudio de crédito y condiciones de la entidad financiera.</div>
+</div>
+
+<script>
+const DATA = {
+  BRILLA:    { 12:777531, 24:444224, 36:335454, 48:282763, 60:252445, 72:null },
+  BOGOTA:    { 12:908360, 24:531714, 36:408786, 48:349226, 60:314949, 72:293247 },
+  PROGRESER: { 12:951856, 24:574851, 36:451314, 48:391104, 60:356182, 72:333858 }
+};
+const BASE = 8000000;
+const PLAZOS = [12,24,36,48,60,72];
+
+let entity = 'BRILLA';
+let plazo = 60;
+
+function fmt(n){ return '$' + Math.round(n).toLocaleString('es-CO'); }
+function val(id){ return parseFloat(document.getElementById(id).value) || 0; }
+
+function getMonto(){
+  const moto = val('valorMoto');
+  const desc = val('descuento');
+  const ci = val('cuotaInicial');
+  return Math.max(0, moto - desc - ci);
+}
+
+function updateSummary(){
+  const moto = val('valorMoto');
+  const desc = val('descuento');
+  const ci = val('cuotaInicial');
+  const monto = getMonto();
+  document.getElementById('s-moto').textContent = fmt(moto);
+  document.getElementById('s-desc').textContent = '−' + fmt(desc);
+  document.getElementById('s-ci').textContent = fmt(ci);
+  document.getElementById('s-financiar').textContent = fmt(monto);
+  document.getElementById('montoLabel').textContent = fmt(monto);
+}
+
+function buildPlazoGrid(){
+  const g = document.getElementById('plazoGrid');
+  g.innerHTML = '';
+  PLAZOS.forEach(p => {
+    const avail = DATA[entity][p] !== null;
+    const active = p === plazo && avail;
+    const d = document.createElement('div');
+    d.className = 'plazo-btn' + (active?' active':'') + (!avail?' disabled':'');
+    d.textContent = p + ' m';
+    if(avail) d.onclick = () => { plazo = p; update(); };
+    g.appendChild(d);
+  });
+}
+
+function selectEntity(e){
+  entity = e;
+  ['BRILLA','BOGOTA','PROGRESER'].forEach(k => {
+    document.getElementById('btn-'+k).classList.toggle('active', k===e);
+  });
+  if(DATA[entity][plazo] === null){
+    plazo = PLAZOS.find(p => DATA[entity][p] !== null);
+  }
+  update();
+}
+
+function update(){
+  updateSummary();
+  const monto = getMonto();
+  const ratio = monto / BASE;
+  buildPlazoGrid();
+
+  const cuotaBase = DATA[entity][plazo];
+  if(!cuotaBase) return;
+  const cuota = cuotaBase * ratio;
+  const ci = val('cuotaInicial');
+  const total = cuota * plazo + ci;
+  const intereses = total - (monto + ci);
+
+  document.getElementById('cuotaMensual').textContent = fmt(cuota);
+  document.getElementById('plazoMeses').textContent = plazo;
+  document.getElementById('montoFinanciadoRes').textContent = fmt(monto);
+  document.getElementById('totalPagado').textContent = fmt(total);
+  document.getElementById('totalIntereses').textContent = fmt(intereses);
+}
+
+['valorMoto','descuento','cuotaInicial'].forEach(id => {
+  document.getElementById(id).addEventListener('input', update);
+});
+
+update();
+</script>
